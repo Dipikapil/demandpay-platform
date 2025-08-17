@@ -3,16 +3,16 @@ frontend:
   phases:
     preBuild:
       commands:
-        - npm install -g pnpm
-        - cd Voice-Agent-Frontend
-        - pnpm install
+        - npm install -g pnpm       # Install pnpm
+        - pnpm install              # Install dependencies
     build:
       commands:
-        - pnpm build
+        - pnpm run build            # Build Next.js app
   artifacts:
-    baseDirectory: Voice-Agent-Frontend/.next
+    baseDirectory: .next            # Next.js build output folder
     files:
       - '**/*'
   cache:
     paths:
-      - Voice-Agent-Frontend/node_modules/**/*
+      - node_modules/**/*
+      - .pnpm-store/**/*
